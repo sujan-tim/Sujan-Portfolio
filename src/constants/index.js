@@ -1,277 +1,222 @@
-const navLinks = [
-  {
-    name: "Work",
-    link: "#work",
-  },
-  {
-    name: "Experience",
-    link: "#experience",
-  },
-  {
-    name: "Skills",
-    link: "#skills",
-  },
-  {
-    name: "Testimonials",
-    link: "#testimonials",
-  },
-];
+// ─────────────────────────────────────────────────────────────
+//  All site content lives here. Edit this file to update the site.
+// ─────────────────────────────────────────────────────────────
 
-const words = [
-  { text: "Ideas", imgPath: "/images/ideas.svg" },
-  { text: "Concepts", imgPath: "/images/concepts.svg" },
-  { text: "Designs", imgPath: "/images/designs.svg" },
-  { text: "Code", imgPath: "/images/code.svg" },
-  { text: "Ideas", imgPath: "/images/ideas.svg" },
-  { text: "Concepts", imgPath: "/images/concepts.svg" },
-  { text: "Designs", imgPath: "/images/designs.svg" },
-  { text: "Code", imgPath: "/images/code.svg" },
-];
-
-const counterItems = [
-  { value: 3, suffix: "+", label: "Years of Experience" },
-  { value: 10, suffix: "+", label: "Satisfied Clients" },
-  { value: 15, suffix: "+", label: "Completed Projects" },
-  
-];
-
-const logoIconsList = [
-  {
-    imgPath: "/images/logos/company-logo-1.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-2.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-3.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-4.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-5.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-6.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-7.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-8.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-9.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-10.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-11.png",
-  },
-];
-
-const abilities = [
-  {
-    imgPath: "/images/seo.png",
-    title: "Quality Focus",
-    desc: "Delivering high-quality results while maintaining attention to every detail.",
-  },
-  {
-    imgPath: "/images/chat.png",
-    title: "Reliable Communication",
-    desc: "Keeping you updated at every step to ensure transparency and clarity.",
-  },
-  {
-    imgPath: "/images/time.png",
-    title: "On-Time Delivery",
-    desc: "Making sure projects are completed on schedule, with quality & attention to detail.",
-  },
-];
-
-const techStackImgs = [
-  {
-    name: "React Developer",
-    imgPath: "/images/logos/react.png",
-  },
-  {
-    name: "Python Developer",
-    imgPath: "/images/logos/python.svg",
-  },
-  {
-    name: "Backend Developer",
-    imgPath: "/images/logos/node.png",
-  },
-  {
-    name: "Interactive Developer",
-    imgPath: "/images/logos/three.png",
-  },
-  {
-    name: "Project Manager",
-    imgPath: "/images/logos/git.svg",
-  },
-];
-
-const techStackIcons = [
-  {
-    name: "React Developer",
-    modelPath: "/models/react_logo-transformed.glb",
-    scale: 1,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "Python Developer",
-    modelPath: "/models/python-transformed.glb",
-    scale: 0.8,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "Backend Developer",
-    modelPath: "/models/node-transformed.glb",
-    scale: 5,
-    rotation: [0, -Math.PI / 2, 0],
-  },
-  {
-    name: "Interactive Developer",
-    modelPath: "/models/three.js-transformed.glb",
-    scale: 0.05,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "Project Manager",
-    modelPath: "/models/git-svg-transformed.glb",
-    scale: 0.05,
-    rotation: [0, -Math.PI / 4, 0],
-  },
-];
-
-const expCards = [
-  {
-   // review: "Adrian brought creativity and technical expertise to the team, significantly improving our frontend performance. His work has been invaluable in delivering faster experiences.",
-   // imgPath: "/images/exp1.png",
-   // logoPath: "/images/logo1.png",
-    title: "Ride Share Backend System | Java, Firebase, Google Maps API",
-   date: "May 2025-June 2025",
-    responsibilities: [
-      "Built a scalable ride-matching backend using distance-based heuristics and real-time location updates to support concurrent rider–driver assignment.",
-      "Implemented event-driven request handling, throttling, and caching to maintain performance during traﬃc spikes.",
-      "Designed APIs and data models to handle hundreds of location updates per minute with low-latency responses.",
-    ],
-  },
-  {
-   // review: "Adrian’s contributions to Docker's web applications have been outstanding. He approaches challenges with a problem-solving mindset.",
-    //imgPath: "/images/exp2.png",
-    //logoPath: "/images/logo2.png",
-    title: "Full-Stack Student Platform (FindU) | React.js, Node.js, MongoDB",
-    date: "Aug 2025-Sep 2025",
-    responsibilities: [
-      "Developed a social graph–driven networking platform using React, Node, and MongoDB aggregations, implementing interest clustering, similarity-based recommendations, and real-time chat channels.",
-      "Engineered scalable REST APIs and WebSocket transport with server-side ranking + profile scoring pipelines, improving feed relevance and reducing message latency during peak interaction periods.",
-      
-    ],
-  },
-  {
-    //review: "Adrian’s work on Appwrite’s mobile app brought a high level of quality and efficiency. He delivered solutions that enhanced our mobile experience & meet our product goals.",
-    //imgPath: "/images/exp3.png",
-    //logoPath: "/images/logo3.png",
-    title: "Course Availability Monitoring System | Python, Flask, SQLc",
-    date: "Oct 2025-Nov 2025",
-    responsibilities: [
-      "Built a high-frequency seat-tracking system using async worker pools, caching, and retry logic—designed to monitor real-time state changes with sub-second polling.",
-      "Implemented throttled alert pipelines, consistency guarantees, and conflict-free scheduling, improving event-detection reliability under heavy load—analogous to monitoring real-time market microstructure updates",
-    ],
-  },
-];
-
-const expLogos = [
-  {
-    name: "logo1",
-    imgPath: "/images/logo1.png",
-  },
-  {
-    name: "logo2",
-    imgPath: "/images/logo2.png",
-  },
-  {
-    name: "logo3",
-    imgPath: "/images/logo3.png",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Esther Howard",
-    mentions: "@estherhoward",
-    review:
-      "I can’t say enough good things about Adrian. He was able to take our complex project requirements and turn them into a seamless, functional website. His problem-solving abilities are outstanding.",
-    imgPath: "/images/client1.png",
-  },
-  {
-    name: "Wade Warren",
-    mentions: "@wadewarren",
-    review:
-      "Working with Adrian was a fantastic experience. He transformed our outdated website into a modern, user-friendly platform. His attention to detail and commitment to quality are unmatched. Highly recommend him for any web dev projects.",
-    imgPath: "/images/client3.png",
-  },
-  {
-    name: "Guy Hawkins",
-    mentions: "@guyhawkins",
-    review:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    imgPath: "/images/client2.png",
-  },
-  {
-    name: "Marvin McKinney",
-    mentions: "@marvinmckinney",
-    review:
-      "Adrian was a pleasure to work with. He turned our outdated website into a fresh, intuitive platform that’s both modern and easy to navigate. Fantastic work overall.",
-    imgPath: "/images/client5.png",
-  },
-  {
-    name: "Floyd Miles",
-    mentions: "@floydmiles",
-    review:
-      "Adrian’s expertise in web development is truly impressive. He delivered a robust and scalable solution for our e-commerce site, and our online sales have significantly increased since the launch. He’s a true professional!",
-    imgPath: "/images/client4.png",
-  },
-  {
-    name: "Albert Flores",
-    mentions: "@albertflores",
-    review:
-      "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.",
-    imgPath: "/images/client6.png",
-  },
-];
-
-const socialImgs = [
-  {
-    name: "insta",
-    imgPath: "/images/insta.png",
-  },
-  {
-    name: "fb",
-    imgPath: "/images/fb.png",
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-  },
-  {
-    name: "linkedin",
-    imgPath: "/images/linkedin.png",
-  },
-];
-
-export {
-  words,
-  abilities,
-  logoIconsList,
-  counterItems,
-  expCards,
-  expLogos,
-  testimonials,
-  socialImgs,
-  techStackIcons,
-  techStackImgs,
-  navLinks,
+export const profile = {
+  name: "Sujan Timilsina",
+  location: "Hillsborough, NJ",
+  email: "sujan.tim04@gmail.com",
+  github: "https://github.com/sujan-tim",
+  linkedin: "https://www.linkedin.com/in/sujan-tim",
+  resume: "/Sujan_Timilsina_Resume.pdf",
 };
+
+export const nav = [
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+// Real numbers from the resume — shown under the hero
+export const impact = [
+  { value: "1h → 15m", label: "Research time per manufacturer, cut with a Claude agent at Ingredion" },
+  { value: "~1,500", label: "Monthly visitors on a client platform I built and launched" },
+  { value: "300+", label: "Rides arranged across ~100 verified Rutgers students" },
+  { value: "500+", label: "Tickers ranked by a FastAPI screening backend" },
+];
+
+export const experience = [
+  {
+    role: "Software Engineering Extern",
+    org: "Ingredion Incorporated",
+    via: "Rutgers MBS Externship Exchange",
+    date: "Sep 2026 — Present",
+    place: "Remote",
+    tags: ["Claude API", "LLM agents", "Prompt design"],
+    points: [
+      "Cut per-manufacturer research time from **~1 hour to ~15 minutes** for Ingredion's sales team by building an AI agent with the Claude API that researches co-manufacturers and evaluates their fit as partners.",
+      "Co-developed the master prompt our eight-person team used to research and standardize **~2,000 U.S. and Canadian** contract-manufacturer profiles.",
+      "Automated record upkeep with an on-demand change-monitoring job that re-checks manufacturers and alerts the team to changes, replacing manual data audits.",
+      "Defined the partner-fit logic (capabilities, certifications, location) that turns sales needs into consistent, repeatable assessments.",
+    ],
+  },
+  {
+    role: "Backend Software Engineer Fellow",
+    org: "Blueprint Fellowship",
+    via: "Rutgers University",
+    date: "Jan — May 2026",
+    place: "New Brunswick, NJ",
+    tags: ["FastAPI", "PostgreSQL", "Docker", "GitHub Actions"],
+    points: [
+      "Built a FastAPI stock-screening backend on a four-person team, ranking **500+ tickers** via REST APIs.",
+      "Implemented RSI, MACD, VWAP, moving-average and volume-spike signals with NLP headline sentiment, combined into a weighted ranking score.",
+      "Designed PostgreSQL schemas with Alembic migrations and a backtester that models fees and slippage.",
+      "Containerized with Docker Compose; set up GitHub Actions CI running lint and **23 pytest tests**.",
+    ],
+  },
+  {
+    role: "Learning Assistant, Physics II",
+    org: "Rutgers University",
+    via: null,
+    date: "Sep 2026 — Present",
+    place: "New Brunswick, NJ",
+    tags: ["Teaching"],
+    points: [
+      "Lead weekly labs for **~30 students** on electrostatics, circuits, magnetism, induction and optics, helping with setup, circuit debugging and error analysis.",
+    ],
+  },
+];
+
+// Featured projects. `visual` is either an image path or the name of a
+// diagram component in src/components/Visuals.jsx.
+export const work = [
+  {
+    title: "Chai Chenak Catering",
+    kind: "Client platform",
+    year: "2026",
+    status: "Live",
+    summary:
+      "A full booking and inquiry platform for a local caterer, with a 230-item menu planner and an AI assistant that only answers from the real menu.",
+    stats: [
+      { value: "~1,500", label: "visitors / month" },
+      { value: "~30", label: "inquiries / month" },
+    ],
+    points: [
+      "Serverless backend on Cloudflare Workers with a D1 (SQLite) database and Drizzle migrations. Inquiries are saved before the email goes out, so no lead is lost if delivery fails.",
+      "OpenAI chat assistant grounded in the menu catalog, protected by per-IP and site-wide rate limits, same-origin checks, token caps and a local FAQ fallback.",
+      "Password-protected owner inbox to filter inquiries and track them from new → quoted → booked.",
+    ],
+    stack: ["JavaScript", "Cloudflare Workers", "D1 / SQLite", "Drizzle", "OpenAI API"],
+    links: { live: "https://chaichenakcatering.com", code: "https://github.com/sujan-tim/chaichenak.catering" },
+    visual: "/work/chaichenak.jpg",
+  },
+  {
+    title: "Campus RideShare",
+    kind: "Mobile app",
+    year: "2026",
+    status: null,
+    summary:
+      "Carpooling for Rutgers students only. Sign-in requires a university email, so every driver and rider is a verified student.",
+    stats: [
+      { value: "300+", label: "rides" },
+      { value: "~100", label: "verified users" },
+    ],
+    points: [
+      "Designed the full ride lifecycle (create, request, accept, complete) on a Node.js REST backend with PostgreSQL models for listings and seat reservations.",
+      "Integrated maps for geospatial search, route display and ETA estimates.",
+      "Added a Rutgers bus-tracker screen built around a server-side proxy (for caching and rate limiting), rather than calling transit endpoints straight from the browser.",
+    ],
+    stack: ["React Native", "Node.js", "PostgreSQL", "Google Maps API"],
+    links: { code: "https://github.com/sujan-tim/Campus-RideShare" },
+    visual: "ride",
+  },
+  {
+    title: "AI Video Editor",
+    kind: "Web app",
+    year: "2026",
+    status: null,
+    summary:
+      "Describe an edit in plain English (“remove the pauses, add captions, make it 9:16”) and an LLM turns it into real, validated FFmpeg operations on a multi-track timeline.",
+    stats: [
+      { value: "12", label: "transitions" },
+      { value: "5", label: "caption styles" },
+    ],
+    points: [
+      "LLM planner translates edit requests (trim, captions, pacing, reframing) into structured, validated tool calls instead of free-form commands.",
+      "Asynchronous render-job queue with progress tracking and automatic retries for failed renders.",
+      "Non-destructive, versioned edits with undo, an instant in-browser canvas preview, and auto-captions that follow every cut.",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "FFmpeg", "Whisper", "LLM APIs"],
+    links: { code: "https://github.com/sujan-tim/videoeditor" },
+    visual: "timeline",
+  },
+  {
+    title: "Agent Platform",
+    kind: "Multi-tenant AI SaaS",
+    year: "2026",
+    status: null,
+    summary:
+      "An AI agent companies subscribe to. Each company's people chat by text or voice, and the agent answers from that company's own documents using only the tools its admin allows.",
+    stats: [],
+    points: [
+      "Strict tenant isolation: one company never sees another's documents, conversations, notes or audit logs.",
+      "Hybrid retrieval (embeddings plus keyword search with automatic fallback) with source citations on every answer.",
+      "Per-company tool permissions, a human-approval queue for writes to Google Sheets, a full audit log, and lockouts plus rate limits on sign-in.",
+      "Chrome side-panel extension that reads and acts on pages, and asks before anything that sends, buys or deletes.",
+    ],
+    stack: ["TypeScript", "Node.js", "Ollama / Claude", "Embeddings", "Chrome Extension"],
+    links: { code: "https://github.com/sujan-tim/Agent-Platform" },
+    visual: "agent",
+  },
+  {
+    title: "360 Lakefront",
+    kind: "Hotel & restaurant site",
+    year: "2026",
+    status: "Live",
+    summary:
+      "A booking site for a lakeside hotel and restaurant, with rooms, dining, menus and a gallery, and Stripe Checkout for paid reservations.",
+    stats: [],
+    points: [
+      "Room booking with Stripe Checkout, plus a webhook that marks bookings as paid.",
+      "Prisma data layer for bookings and guest feedback; menus, rooms and dining are data-driven so the owners can update them easily.",
+    ],
+    stack: ["Next.js", "TypeScript", "Stripe", "Prisma", "SQLite"],
+    links: { live: "https://360-lakefront.com", code: "https://github.com/sujan-tim/360-Lakefront" },
+    visual: "/work/lakefront.jpg",
+  },
+];
+
+export const moreWork = [
+  {
+    title: "Quant Intelligence Platform",
+    desc: "Stock research dashboard: indicator rankings, SMA backtests with fees and slippage, and paper trading.",
+    stack: "Python · FastAPI · PostgreSQL · Docker",
+    href: "https://github.com/sujan-tim/quant-Intelligence-",
+  },
+  {
+    title: "Chat Server",
+    desc: "Multithreaded TCP chat daemon with a custom wire protocol for names, status, messages and user lists.",
+    stack: "C · POSIX sockets · pthreads",
+    href: "https://github.com/sujan-tim/chat-server",
+  },
+  {
+    title: "Resume Analyzer",
+    desc: "Full-stack app for uploading and reviewing resumes in a structured UI.",
+    stack: "React Router · TypeScript · Docker",
+    href: "https://github.com/sujan-tim/resume-analyzer",
+  },
+  {
+    title: "Minesweeper",
+    desc: "Minesweeper with a Swing GUI, flagging and recursive reveal of empty regions.",
+    stack: "Java · Swing",
+    href: "https://github.com/sujan-tim/MinesweeperGUI",
+  },
+  {
+    title: "Snake",
+    desc: "Snake with a real-time game loop, keyboard input, collision detection and scoring.",
+    stack: "Java",
+    href: "https://github.com/sujan-tim/Snake-Game",
+  },
+];
+
+export const education = {
+  school: "Rutgers University–New Brunswick",
+  degree: "B.S. Computer Science",
+  honors: ["Honors College", "Dean's List"],
+  grad: "Expected May 2028",
+  coursework: [
+    "Data Structures",
+    "Algorithms",
+    "Systems Programming",
+    "Computer Architecture",
+    "Artificial Intelligence",
+  ],
+};
+
+export const skills = [
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "C / C++", "SQL"] },
+  { group: "Frameworks", items: ["FastAPI", "Node.js", "Next.js", "React", "React Native"] },
+  { group: "Data & Cloud", items: ["PostgreSQL", "SQLite / D1", "Cloudflare Workers", "Docker"] },
+  { group: "AI & Tools", items: ["Claude API", "OpenAI API", "LLM agents", "pytest", "GitHub Actions", "FFmpeg", "Git"] },
+];

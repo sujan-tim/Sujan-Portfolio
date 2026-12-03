@@ -1,121 +1,60 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { profile } from "../constants";
+import { ArrowUpRight, CopyEmail } from "../components/ui";
 
-import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/models/contact/ContactExperience";
+const links = [
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "GitHub", href: profile.github },
+  { label: "Resume", href: profile.resume },
+];
 
-const Contact = () => {
-  const formRef = useRef(null);
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const Contact = () => (
+  <section id="contact" className="border-t border-line bg-paper-2/50 pt-28 sm:pt-36">
+    <div className="wrap">
+      <div className="reveal grid gap-6 lg:grid-cols-12">
+        <p className="label pt-3 lg:col-span-3">
+          <span className="text-accent">04</span> — Contact
+        </p>
+        <div className="lg:col-span-9">
+          <h2 className="display text-6xl sm:text-8xl md:text-[8.5rem]">
+            Let&apos;s <em className="text-accent">talk.</em>
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-muted">
+            I&apos;m looking for software engineering internships, and I&apos;m always happy to talk about backend
+            systems or AI agents. Email is the fastest way to reach me.
+          </p>
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true); // Show loading state
-
-    try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      );
-
-      // Reset form and stop loading
-      setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
-    } finally {
-      setLoading(false); // Always stop loading, even on error
-    }
-  };
-
-  return (
-    <section id="contact" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title="Get in Touch – Let’s Connect"
-          sub="💬 Have questions or ideas? Let’s talk! 🚀"
-        />
-        <div className="grid-12-cols mt-16">
-          <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="w-full flex flex-col gap-7"
-              >
-                <div>
-                  <label htmlFor="name">Your name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="What’s your good name?"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email">Your Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="What’s your email address?"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message">Your Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="How can I help you?"
-                    rows="5"
-                    required
-                  />
-                </div>
-
-                <button type="submit">
-                  <div className="cta-button group">
-                    <div className="bg-circle" />
-                    <p className="text">
-                      {loading ? "Sending..." : "Send Message"}
-                    </p>
-                    <div className="arrow-wrapper">
-                      <img src="/images/arrow-down.svg" alt="arrow" />
-                    </div>
-                  </div>
-                </button>
-              </form>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="nudge group inline-flex items-center gap-3 font-serif text-3xl sm:text-5xl"
+            >
+              <span className="link">{profile.email}</span>
+              <ArrowUpRight width={28} height={28} className="text-accent" />
+            </a>
+            <CopyEmail email={profile.email} />
           </div>
-          <div className="xl:col-span-7 min-h-96">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
-            </div>
-          </div>
+
+          <ul className="mt-12 flex flex-wrap gap-3">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noreferrer" className="nudge btn btn-line">
+                  {l.label} <ArrowUpRight width={14} height={14} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <footer className="mt-28 flex flex-col gap-3 border-t border-line py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {profile.name}. Built with React &amp; Tailwind CSS.
+        </p>
+        <p className="font-mono text-xs">{profile.location}</p>
+        <a href="#top" className="link self-start sm:self-auto">Back to top ↑</a>
+      </footer>
+    </div>
+  </section>
+);
 
 export default Contact;
